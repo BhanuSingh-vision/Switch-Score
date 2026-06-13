@@ -1,0 +1,1359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SwitchScore — Notice Period Buyout & F&F Calculator India</title>
+  <meta name="description" content="Calculate your notice period buyout amount and full & final settlement instantly. Free calculator for Indian employees switching jobs. Gratuity, leave encashment, F&F — all in one place.">
+  <meta name="keywords" content="notice period buyout calculator, FnF calculator India, gratuity calculator, full and final settlement, job switch calculator India">
+  <meta name="author" content="SwitchScore">
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" type="image/png" href="assets/switchscore-mark.png">
+  <link rel="apple-touch-icon" href="assets/switchscore-mark.png">
+
+  <!-- Schema Markups for Google Rich Results -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "SwitchScore",
+    "url": "https://switchscore.com",
+    "description": "Free Indian job-switching calculator and guide platform. Calculate notice buyout amounts, gratuity, and full & final settlements.",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "All",
+    "browserRequirements": "Requires JavaScript. Requires HTML5.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "INR"
+    }
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Is SwitchScore free to use?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes, completely free. No login, no subscription, no hidden charges. All calculators and tools are free forever."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is my salary data safe?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Your data never leaves your browser. We don't store, transmit, or log any personal or financial information you enter. Everything is calculated locally on your device."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Which salary is used for notice period buyout — Basic or Gross?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "It depends on your appointment letter. Most companies use Basic salary. Some use Gross. Our calculator shows you both amounts so you know the range before negotiating with HR."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "I've worked 4 years and 9 months — do I get gratuity?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes, very likely. Courts in India have consistently held that 4 years and 240+ days of service qualifies for gratuity under the Payment of Gratuity Act, 1972. Enter your dates in our F&F calculator to confirm."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "My company is delaying my F&F — what can I do?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Send a written email to HR citing the 30-day legal requirement. If no response in 7 days, escalate to the Labour Commissioner in your state. Keep all written communication as evidence."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I use my earned leaves to reduce my notice period?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Only with your employer's consent. It's not a legal right — but many companies allow it. Our calculator shows you how many notice days your pending leaves can cover."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Will my new company pay my notice buyout?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Many companies in India — especially in IT — offer a \"joining bonus\" that covers your notice buyout. Always negotiate this. Ask your new HR specifically: 'Will you cover my notice period buyout?'"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How accurate are these calculations?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Our formulas are based on the Payment of Gratuity Act 1972, standard HR practices, and Indian labour law. For complex situations (bonds, ESOPs, multi-state employment), we recommend consulting an HR professional or labour lawyer."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <!-- Google Analytics 4 Placeholder -->
+  <!-- Global site tag (gtag.js) - Google Analytics -->
+  <!-- Replace G-XXXXXXXXXX with your actual GA4 Measurement ID -->
+  <!-- 
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-XXXXXXXXXX');
+  </script>
+  -->
+  <!-- Theme Loader Script to prevent flash of white theme on dark preference -->
+  <script>
+    (function() {
+      const savedTheme = localStorage.getItem('theme');
+      const userPrefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const initialTheme = savedTheme || (userPrefersDark ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', initialTheme);
+    })();
+  </script>
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <header class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="#home" class="logo" aria-label="SwitchScore Home">
+        <span class="logo-text-switch">Switch</span><span class="logo-accent">Score</span>
+        <img class="logo-icon logo-mark" src="assets/switchscore-mark.png" alt="" width="28" height="28">
+      </a>
+
+      <!-- Desktop Navigation Menu -->
+      <nav class="nav-links" id="navLinks" role="navigation" aria-label="Main Navigation">
+        <a href="#home" class="nav-link active">Home</a>
+        <div class="nav-dropdown">
+          <a href="#tools" class="nav-link nav-dropdown-trigger" aria-haspopup="true" aria-expanded="false">Tools</a>
+          <div class="nav-dropdown-menu" aria-label="Tools menu">
+            <button type="button" class="nav-dropdown-item" onclick="scrollToTool('buyout-tool-tab')">Notice Buyout</button>
+            <button type="button" class="nav-dropdown-item" onclick="scrollToTool('ff-tool-tab')">Gratuity &amp; F&amp;F</button>
+            <button type="button" class="nav-dropdown-item" onclick="scrollToTool('email-tool-tab')">Email Generator</button>
+          </div>
+        </div>
+        <a href="#how-it-works" class="nav-link">How It Works</a>
+        <a href="#problems-solve" class="nav-link">Problems We Solve</a>
+        <a href="#faq" class="nav-link">FAQ</a>
+        <a href="#about" class="nav-link">About</a>
+      </nav>
+
+      <!-- CTA Button & Mobile Trigger -->
+      <div class="nav-actions">
+        <button id="themeToggle" class="btn-theme-toggle" aria-label="Toggle light/dark theme">
+          <!-- Moon Icon (Light Mode Active) -->
+          <svg class="theme-icon moon-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <!-- Sun Icon (Dark Mode Active) -->
+          <svg class="theme-icon sun-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+        </button>
+        <a href="#tools" class="btn btn-primary btn-nav">Calculate Now</a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="navLinks">
+          <span class="bar"></span>
+          <span class="bar"></span>
+          <span class="bar"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero-section" id="home">
+      <div class="hero-container">
+        <div class="hero-content">
+          <h1 class="hero-title">Switching Jobs?</h1>
+          <h2 class="hero-subtitle">Know exactly what you owe your company — and exactly what they owe you.</h2>
+          <p class="hero-text">India's most complete job-switch calculator. Notice period buyout, gratuity, full & final settlement — all in one place. Free. No login required.</p>
+          
+          <div class="hero-ctas">
+            <button class="btn btn-primary" onclick="scrollToTool('buyout-tool-tab')">Calculate My Notice Buyout</button>
+            <button class="btn btn-outline-accent" onclick="scrollToTool('ff-tool-tab')">Calculate My F&F Settlement</button>
+          </div>
+        </div>
+
+        <!-- Hero Interactive Visual Card -->
+        <div class="hero-visual">
+          <div class="summary-card">
+            <div class="summary-header">
+              <span class="summary-badge">Live Estimate</span>
+              <h3>Switch Summary</h3>
+            </div>
+            <div class="summary-body">
+              <div class="summary-row">
+                <span class="summary-label">You owe company</span>
+                <span class="summary-value owe" id="hero-owe">₹0</span>
+              </div>
+              <div class="summary-row">
+                <span class="summary-label">Company owes you</span>
+                <span class="summary-value owe-company" id="hero-owed">₹0</span>
+              </div>
+              <div class="summary-divider"></div>
+              <div class="summary-row net-row">
+                <span class="summary-label bold">Net in your favour</span>
+                <span class="summary-value bold fav" id="hero-net">₹0</span>
+              </div>
+            </div>
+            <div class="summary-footer">
+              <p>Values update in real-time as you use the calculators below.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Trust Bar -->
+      <div class="trust-bar">
+        <div class="trust-item">
+          <span class="trust-icon">🧮</span>
+          <span class="trust-text">2 Free Calculators</span>
+        </div>
+        <div class="trust-item">
+          <span class="trust-icon">📋</span>
+          <span class="trust-text">HR Email Generator</span>
+        </div>
+        <div class="trust-item">
+          <span class="trust-icon">✅</span>
+          <span class="trust-text">Based on Indian Labour Law</span>
+        </div>
+        <div class="trust-item">
+          <span class="trust-icon">🔒</span>
+          <span class="trust-text">No Login. No Data Stored.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ADSENSE UNIT 1 -->
+    <div class="adsense-placeholder max-width-container">
+      <p class="adsense-label">Advertisement</p>
+      <div class="adsense-box">
+        <span>Google AdSense Banner - Responsive Unit</span>
+      </div>
+    </div>
+
+    <!-- The Problem Section -->
+    <section class="problem-section">
+      <div class="section-header">
+        <h2 class="section-title">The confusion every job-switcher faces</h2>
+        <p class="section-subtitle">You've got the offer. You're excited. Then reality hits.</p>
+      </div>
+
+      <div class="problem-grid">
+        <!-- Card 1 -->
+        <div class="problem-card">
+          <span class="problem-emoji">🤯</span>
+          <h3 class="problem-question">"How much do I pay for early exit?"</h3>
+          <p class="problem-explanation">Your notice period is 90 days. New company wants you in 30. The math is confusing and the stakes are high.</p>
+        </div>
+        <!-- Card 2 -->
+        <div class="problem-card">
+          <span class="problem-emoji">💰</span>
+          <h3 class="problem-question">"Basic salary or gross for buyout?"</h3>
+          <p class="problem-explanation">HR says basic. Your offer letter says gross. The difference can be ₹80,000. Who's right?</p>
+        </div>
+        <!-- Card 3 -->
+        <div class="problem-card">
+          <span class="problem-emoji">🏦</span>
+          <h3 class="problem-question">"Am I eligible for gratuity?"</h3>
+          <p class="problem-explanation">You've worked 4 years 9 months. Does that count as 5 years? Most employees never find out.</p>
+        </div>
+        <!-- Card 4 -->
+        <div class="problem-card">
+          <span class="problem-emoji">📊</span>
+          <h3 class="problem-question">"Is my F&F settlement correct?"</h3>
+          <p class="problem-explanation">HR credited ₹62,000. You expected ₹1,10,000. You have no way to verify the breakdown.</p>
+        </div>
+        <!-- Card 5 -->
+        <div class="problem-card">
+          <span class="problem-emoji">📝</span>
+          <h3 class="problem-question">"How do I ask HR to let me go early?"</h3>
+          <p class="problem-explanation">You need to write a professional email requesting early relieving. You don't want to sound desperate.</p>
+        </div>
+        <!-- Card 6 -->
+        <div class="problem-card">
+          <span class="problem-emoji">⏳</span>
+          <h3 class="problem-question">"Why is my F&F taking so long?"</h3>
+          <p class="problem-explanation">It's been 60 days. Nothing received. Do you have legal rights? What can you do?</p>
+        </div>
+      </div>
+
+      <div class="problem-transition">
+        <p>SwitchScore solves all of this — in under 3 minutes. Free.</p>
+      </div>
+    </section>
+
+    <!-- Tools Section (Core) -->
+    <section class="tools-section" id="tools">
+      <div class="section-header">
+        <h2 class="section-title">Your Complete Job Switch Toolkit</h2>
+        <p class="section-subtitle">Three tools. One place. Everything you need when switching jobs in India.</p>
+      </div>
+
+      <!-- Tool Tab Bar -->
+      <div class="tool-tabs" role="tablist" aria-label="Job Switch Toolkit Tabs">
+        <button class="tool-tab active" id="buyout-tool-tab" role="tab" aria-selected="true" aria-controls="buyout-tool-panel">
+          <span class="tool-tab-icon">🧮</span> Notice Buyout
+        </button>
+        <button class="tool-tab" id="ff-tool-tab" role="tab" aria-selected="false" aria-controls="ff-tool-panel">
+          <span class="tool-tab-icon">🏦</span> Gratuity & F&F
+        </button>
+        <button class="tool-tab" id="email-tool-tab" role="tab" aria-selected="false" aria-controls="email-tool-panel">
+          <span class="tool-tab-icon">📧</span> Email Generator
+        </button>
+      </div>
+
+      <!-- Tool Panels Container -->
+      <div class="tool-panels">
+        
+        <!-- Tool Card 1: Notice Period Buyout Calculator -->
+        <div class="tool-panel active" id="buyout-tool-panel" role="tabpanel" aria-labelledby="buyout-tool-tab">
+          <div class="tool-card-grid">
+            
+            <!-- Inputs Column -->
+            <div class="tool-inputs">
+              <div class="tool-badge-container">
+                <span class="badge badge-primary">Most Used</span>
+              </div>
+              <div class="tool-title-row">
+                <span class="tool-icon">🧮</span>
+                <h3 class="tool-title">Notice Period Buyout Calculator</h3>
+              </div>
+              <p class="tool-description">Find out exactly how much you need to pay your employer to leave before your notice period ends.</p>
+              
+              <hr class="input-divider">
+
+              <!-- Input Form Fields -->
+              <div class="form-group">
+                <label for="buyout-ctc">Monthly CTC (₹)</label>
+                <div class="input-wrapper prefix-wrapper">
+                  <span class="input-prefix">₹</span>
+                  <input type="number" id="buyout-ctc" value="100000" min="0" step="5000" placeholder="e.g. 100000" aria-label="Monthly CTC in Rupees">
+                </div>
+                <span class="form-helper">Your total gross monthly cost to company.</span>
+              </div>
+
+              <div class="form-group">
+                <div class="slider-label-row">
+                  <label for="buyout-basic-pct">Basic Salary (% of CTC)</label>
+                  <span class="slider-value" id="basic-pct-display">50%</span>
+                </div>
+                <input type="range" id="buyout-basic-pct" min="30" max="60" value="50" step="1" aria-label="Basic Salary Percentage of CTC">
+                <div class="slider-range-labels">
+                  <span>30%</span>
+                  <span>45%</span>
+                  <span>60%</span>
+                </div>
+                <span class="form-helper">Basic salary is usually 30% to 60% of your CTC in India.</span>
+              </div>
+
+              <div class="form-group">
+                <label>Notice Period (Days)</label>
+                <div class="radio-group" role="radiogroup" aria-label="Notice Period in Days">
+                  <label class="radio-label">
+                    <input type="radio" name="buyout-notice" value="30">
+                    <span>30 Days</span>
+                  </label>
+                  <label class="radio-label">
+                    <input type="radio" name="buyout-notice" value="60">
+                    <span>60 Days</span>
+                  </label>
+                  <label class="radio-label">
+                    <input type="radio" name="buyout-notice" value="90" checked>
+                    <span>90 Days</span>
+                  </label>
+                  <label class="radio-label">
+                    <input type="radio" name="buyout-notice" value="custom">
+                    <span>Custom</span>
+                  </label>
+                </div>
+                
+                <div class="input-wrapper custom-notice-wrapper hidden" id="custom-notice-container">
+                  <input type="number" id="buyout-notice-custom" value="45" min="0" placeholder="Enter custom days" aria-label="Custom Notice Period in Days">
+                  <span class="input-suffix">Days</span>
+                </div>
+              </div>
+
+              <div class="form-grid-2">
+                <div class="form-group">
+                  <label for="buyout-served">Days Already Served</label>
+                  <input type="number" id="buyout-served" value="30" min="0" placeholder="e.g. 15" aria-label="Days already served on notice period">
+                </div>
+                <div class="form-group">
+                  <label for="buyout-leaves">Pending Earned Leaves (days)</label>
+                  <input type="number" id="buyout-leaves" value="10" min="0" placeholder="e.g. 8" aria-label="Pending Earned Leaves in days">
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label>Calculation Method</label>
+                <div class="toggle-container">
+                  <button type="button" class="toggle-btn active" id="toggle-method-basic">Basic Salary</button>
+                  <button type="button" class="toggle-btn" id="toggle-method-gross">Gross Salary</button>
+                </div>
+                <span class="form-helper">Most Indian companies compute notice recovery on Basic Salary. Check your appointment letter.</span>
+              </div>
+            </div>
+
+            <!-- Outputs Column -->
+            <div class="tool-outputs">
+              <h4 class="output-header">Estimated Buyout Amount</h4>
+              <div class="output-main-value" id="buyout-amount-display">₹83,333</div>
+              
+              <div class="output-breakdown">
+                <div class="breakdown-row">
+                  <span>Days remaining to serve:</span>
+                  <strong id="buyout-days-remaining">50 Days</strong>
+                </div>
+                <div class="breakdown-row">
+                  <span>Leaves adjusted to reduce notice:</span>
+                  <strong id="buyout-leaves-adjusted">10 Days</strong>
+                </div>
+                <div class="breakdown-row">
+                  <span>Method range:</span>
+                  <span class="method-range" id="buyout-range-display">₹83,333 (Basic) to ₹1,66,667 (Gross)</span>
+                </div>
+              </div>
+
+              <div class="info-alert warning-alert">
+                <span class="alert-icon">⚠️</span>
+                <span class="alert-text"><strong>Tax note:</strong> This amount will be added to your taxable income if paid or recovered via settlement.</span>
+              </div>
+
+              <div class="info-alert info-blue-alert">
+                <span class="alert-icon">💡</span>
+                <span class="alert-text"><strong>Tip:</strong> Ask your new employer — most companies cover notice buyout as a joining bonus.</span>
+              </div>
+
+              <div class="formula-box">
+                <span class="formula-title">Transparent Calculation Formula:</span>
+                <code class="formula-code">Buyout = (Salary ÷ 30) × Unserved Days</code>
+                <div class="formula-math" id="buyout-formula-values">
+                  Buyout = (₹50,000 ÷ 30) × 50 days = ₹83,333
+                </div>
+              </div>
+
+              <!-- AFFILIATE: LOAN -->
+              <div class="affiliate-box">
+                <span>Need a home loan or personal loan to finance your transition? <a href="#" target="_blank" rel="noopener">Compare rates with partner banks →</a></span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Tool Card 2: Gratuity & F&F Settlement Calculator -->
+        <div class="tool-panel" id="ff-tool-panel" role="tabpanel" aria-labelledby="ff-tool-tab">
+          <div class="tool-card-grid">
+            
+            <!-- Inputs Column -->
+            <div class="tool-inputs">
+              <div class="tool-badge-container">
+                <span class="badge badge-accent">Know Your Rights</span>
+              </div>
+              <div class="tool-title-row">
+                <span class="tool-icon">🏦</span>
+                <h3 class="tool-title">Gratuity & F&F Settlement Calculator</h3>
+              </div>
+              <p class="tool-description">Calculate every rupee your employer owes you when you leave — gratuity, leave encashment, unpaid salary, and net F&F.</p>
+              
+              <hr class="input-divider">
+
+              <!-- Input Form Fields -->
+              <div class="form-grid-2">
+                <div class="form-group">
+                  <label for="ff-basic">Basic Salary (₹/month)</label>
+                  <div class="input-wrapper prefix-wrapper">
+                    <span class="input-prefix">₹</span>
+                    <input type="number" id="ff-basic" value="50000" min="0" placeholder="e.g. 50000" aria-label="Monthly Basic Salary in Rupees">
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="ff-da">DA — Dearness Allowance (₹/month)</label>
+                  <div class="input-wrapper prefix-wrapper">
+                    <span class="input-prefix">₹</span>
+                    <input type="number" id="ff-da" value="0" min="0" placeholder="0 if not applicable" aria-label="Monthly Dearness Allowance in Rupees">
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-grid-2">
+                <div class="form-group">
+                  <label for="ff-doj">Date of Joining</label>
+                  <input type="date" id="ff-doj" value="2020-06-12" aria-label="Date of Joining">
+                </div>
+                <div class="form-group">
+                  <label for="ff-lwd">Last Working Day</label>
+                  <input type="date" id="ff-lwd" value="2026-06-12" aria-label="Last Working Day">
+                </div>
+              </div>
+
+              <div class="form-grid-2">
+                <div class="form-group">
+                  <label for="ff-leaves">Pending Earned Leaves (days)</label>
+                  <input type="number" id="ff-leaves" value="15" min="0" placeholder="e.g. 10" aria-label="Pending Earned Leaves">
+                </div>
+                <div class="form-group">
+                  <label for="ff-bonus">Variable / Bonus (₹, optional)</label>
+                  <div class="input-wrapper prefix-wrapper">
+                    <span class="input-prefix">₹</span>
+                    <input type="number" id="ff-bonus" value="0" min="0" placeholder="e.g. 25000" aria-label="Variable or bonus owed in Rupees">
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="ff-recovery">Notice Recovery / Deductions (₹, if applicable)</label>
+                <div class="input-wrapper prefix-wrapper">
+                  <span class="input-prefix">₹</span>
+                  <input type="number" id="ff-recovery" value="0" min="0" placeholder="e.g. 40000" aria-label="Notice recovery or other deductions in Rupees">
+                </div>
+                <span class="form-helper">Enter any amount you owe the company that will be deducted during F&F (e.g. unserved notice period buyout).</span>
+              </div>
+            </div>
+
+            <!-- Outputs Column -->
+            <div class="tool-outputs">
+              <h4 class="output-header">Estimated Net F&F Amount</h4>
+              <div class="output-main-value accent-text" id="ff-amount-display">₹2,23,077</div>
+
+              <div class="output-breakdown">
+                <div class="breakdown-row">
+                  <span>Years of Service:</span>
+                  <strong id="ff-years-service">6.0 Years</strong>
+                </div>
+                <div class="breakdown-row">
+                  <span>Gratuity Eligibility:</span>
+                  <strong class="status-badge eligible" id="ff-gratuity-eligible">YES (Eligible)</strong>
+                </div>
+                <div class="breakdown-row">
+                  <span>Gratuity Amount:</span>
+                  <strong id="ff-gratuity-display">₹1,73,077</strong>
+                </div>
+                <div class="breakdown-row">
+                  <span>Leave Encashment:</span>
+                  <strong id="ff-leave-encashment-display">₹25,000</strong>
+                </div>
+                <div class="breakdown-row">
+                  <span>Unpaid Salary (Partial Month):</span>
+                  <strong id="ff-unpaid-salary-display">₹25,000</strong>
+                </div>
+                <div class="breakdown-row">
+                  <span>Prorated Bonus / Variable:</span>
+                  <strong id="ff-bonus-display">₹0</strong>
+                </div>
+                <div class="breakdown-row deduction-row">
+                  <span>Minus: Notice Recovery Deducted:</span>
+                  <strong class="deduct-text" id="ff-recovery-display">-₹0</strong>
+                </div>
+              </div>
+
+              <div class="info-alert info-green-alert">
+                <span class="alert-icon">⚡</span>
+                <span class="alert-text"><strong>Did you know?</strong> If you've worked 4 years and 8+ months (240+ days in final year), you're legally eligible for gratuity — even if HR says you're not.</span>
+              </div>
+
+              <div class="info-alert info-blue-alert">
+                <span class="alert-icon">⏳</span>
+                <span class="alert-text"><strong>Expected Timeline:</strong> Under Indian labor law, the company must pay your F&F within 30 days of your last working day.</span>
+              </div>
+
+              <div class="formula-box">
+                <span class="formula-title">Transparent Formulas:</span>
+                <div class="formula-sub">
+                  <strong>Gratuity:</strong> <code>15/26 × (Basic + DA) × Years</code>
+                </div>
+                <div class="formula-sub">
+                  <strong>Leave Encashment:</strong> <code>((Basic + DA) ÷ 30) × Leaves</code>
+                </div>
+                <div class="formula-math" id="ff-formula-values">
+                  Gratuity: 15/26 × ₹50,000 × 6 = ₹1,73,077<br>
+                  Leave Encashment: (₹50,000 ÷ 30) × 15 = ₹25,000
+                </div>
+              </div>
+
+              <!-- AFFILIATE: INVESTMENT -->
+              <div class="affiliate-box">
+                <span>Invest your F&F payout wisely. <a href="#" target="_blank" rel="noopener">Open a Zerodha account for free and start investing →</a></span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Tool Card 3: Early Relieving Email Generator -->
+        <div class="tool-panel" id="email-tool-panel" role="tabpanel" aria-labelledby="email-tool-tab">
+          <div class="tool-card-grid">
+            
+            <!-- Inputs Column -->
+            <div class="tool-inputs">
+              <div class="tool-badge-container">
+                <span class="badge badge-warning">Free Template</span>
+              </div>
+              <div class="tool-title-row">
+                <span class="tool-icon">📧</span>
+                <h3 class="tool-title">Early Relieving Request Email Generator</h3>
+              </div>
+              <p class="tool-description">Generate a professional, polite email to your HR/manager requesting early release from your notice period.</p>
+              
+              <hr class="input-divider">
+
+              <!-- Input Form Fields -->
+              <div class="form-grid-2">
+                <div class="form-group">
+                  <label for="email-user-name">Your Name</label>
+                  <input type="text" id="email-user-name" value="Amit Kumar" placeholder="Your Full Name" aria-label="Your Name">
+                </div>
+                <div class="form-group">
+                  <label for="email-manager-name">Manager / HR Name</label>
+                  <input type="text" id="email-manager-name" value="Sunita Sharma" placeholder="Manager/HR Name" aria-label="Manager or HR Name">
+                </div>
+              </div>
+
+              <div class="form-grid-2">
+                <div class="form-group">
+                  <label for="email-company-name">Current Company Name</label>
+                  <input type="text" id="email-company-name" value="TCS" placeholder="Current Company Name" aria-label="Current Company Name">
+                </div>
+                <div class="form-group">
+                  <label for="email-notice-days">Full Notice Period (Days)</label>
+                  <input type="number" id="email-notice-days" value="90" min="0" placeholder="e.g. 90" aria-label="Full notice period in days">
+                </div>
+              </div>
+
+              <div class="form-grid-2">
+                <div class="form-group">
+                  <label for="email-early-date">Requested Early Exit Date</label>
+                  <input type="date" id="email-early-date" value="2026-07-15" aria-label="Requested Early Exit Date">
+                </div>
+                <div class="form-group">
+                  <label for="email-reason">Reason for Early Exit</label>
+                  <select id="email-reason" aria-label="Reason for early exit">
+                    <option value="New Opportunity" selected>New Opportunity (Joining date constraints)</option>
+                    <option value="Personal Reasons">Personal Reasons / Family commitments</option>
+                    <option value="Medical">Medical / Health concerns</option>
+                    <option value="Prefer not to say">Prefer not to say</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label>Willing to negotiate on</label>
+                <div class="radio-stack">
+                  <label class="radio-label">
+                    <input type="radio" name="email-willing" value="Pay Buyout" checked>
+                    <span>Willing to pay buyout for the unserved period</span>
+                  </label>
+                  <label class="radio-label">
+                    <input type="radio" name="email-willing" value="Complete Handover">
+                    <span>Ensure 100% complete handover before leaving</span>
+                  </label>
+                  <label class="radio-label">
+                    <input type="radio" name="email-willing" value="Both">
+                    <span>Both (Pay buyout & ensure rigorous handover)</span>
+                  </label>
+                  <label class="radio-label">
+                    <input type="radio" name="email-willing" value="Negotiate">
+                    <span>Discuss and negotiate mutual exit options</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <!-- Outputs Column -->
+            <div class="tool-outputs">
+              <h4 class="output-header">Generated Email Draft</h4>
+              
+              <div class="email-preview-container">
+                <div class="email-subject-line">
+                  <strong>Subject:</strong> <span id="email-subject-display">Request for Early Relieving — Amit Kumar</span>
+                </div>
+                <div class="email-body-content" id="email-body-display" contenteditable="true" aria-label="Email body editor">
+                  <!-- Generated dynamically in JS -->
+                </div>
+              </div>
+
+              <div class="email-actions">
+                <button class="btn btn-primary" id="btn-copy-email">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                  <span>Copy Email Text</span>
+                </button>
+                <button class="btn btn-outline-dark" id="btn-download-pdf">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                  <span>Print / Download PDF</span>
+                </button>
+              </div>
+              
+              <div class="email-success-toast" id="email-toast">✓ Copied to clipboard successfully!</div>
+
+              <div class="info-alert info-blue-alert" style="margin-top: 1.5rem;">
+                <span class="alert-icon">💡</span>
+                <span class="alert-text"><strong>HR Pro-Tip:</strong> Sending this email early and offering a clean handover structure makes it 3x more likely your manager will approve.</span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ADSENSE UNIT 2 -->
+    <div class="adsense-placeholder max-width-container">
+      <p class="adsense-label">Advertisement</p>
+      <div class="adsense-box">
+        <span>Google AdSense Banner - Below Calculator Results</span>
+      </div>
+    </div>
+
+    <!-- How It Works Section -->
+    <section class="how-it-works" id="how-it-works">
+      <div class="section-header">
+        <h2 class="section-title">How SwitchScore Works</h2>
+      </div>
+
+      <div class="timeline">
+        <!-- Step 1 -->
+        <div class="timeline-step">
+          <div class="timeline-badge">1</div>
+          <div class="timeline-icon">📝</div>
+          <h3 class="timeline-title">Enter your details</h3>
+          <p class="timeline-text">Enter your salary structure, joining date, notice period, and leaves. Takes under 2 minutes.</p>
+        </div>
+        <!-- Step 2 -->
+        <div class="timeline-step">
+          <div class="timeline-badge">2</div>
+          <div class="timeline-icon">⚡</div>
+          <h3 class="timeline-title">Get instant calculations</h3>
+          <p class="timeline-text">See exactly what you owe and what's owed to you — with full formula breakdown so you can verify every number.</p>
+        </div>
+        <!-- Step 3 -->
+        <div class="timeline-step">
+          <div class="timeline-badge">3</div>
+          <div class="timeline-icon">🚀</div>
+          <h3 class="timeline-title">Take action</h3>
+          <p class="timeline-text">Download your F&F breakdown, copy your HR email, and exit your job with complete clarity and confidence.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Problems We Solve — Deep Dive Section -->
+    <section class="deep-dive-section" id="problems-solve">
+      <div class="section-header">
+        <h2 class="section-title">Built for every job-switch situation in India</h2>
+      </div>
+
+      <div class="deep-dive-container">
+        <!-- Deep Dive Tabs -->
+        <div class="deep-dive-tabs" role="tablist" aria-label="Deep Dive Situations">
+          <button class="deep-dive-tab active" id="dive-it-tab" role="tab" aria-selected="true" aria-controls="dive-it-panel">
+            IT / Tech Employees
+          </button>
+          <button class="deep-dive-tab" id="dive-finance-tab" role="tab" aria-selected="false" aria-controls="dive-finance-panel">
+            Banking & Finance
+          </button>
+          <button class="deep-dive-tab" id="dive-first-tab" role="tab" aria-selected="false" aria-controls="dive-first-panel">
+            First-time Switchers
+          </button>
+          <button class="deep-dive-tab" id="dive-senior-tab" role="tab" aria-selected="false" aria-controls="dive-senior-panel">
+            Senior Employees (5+ yrs)
+          </button>
+        </div>
+
+        <!-- Deep Dive Tab Panels -->
+        <div class="deep-dive-panels">
+          
+          <!-- Tab 1: IT / Tech -->
+          <div class="deep-dive-panel active" id="dive-it-panel" role="tabpanel" aria-labelledby="dive-it-tab">
+            <h3 class="panel-title">Survival Guide for IT / Tech Switshees</h3>
+            <div class="grid-2">
+              <div>
+                <p class="body-text">Indian IT services companies (TCS, Infosys, Wipro, HCL, Accenture, Cognizant) are notorious for enforcing strict <strong>90-day notice periods</strong>. Here is what you need to navigate this:</p>
+                <ul class="styled-list">
+                  <li><strong>Buyout values:</strong> Buyout values frequently range between ₹1 to ₹3 Lakhs. Most tech firms allow buyout, but only if project release (billing constraint) is approved by your Delivery Manager.</li>
+                  <li><strong>New Employer Coverage:</strong> Almost all mid-to-large product companies and expanding startups cover buyout. Ask your new recruiter for <strong>"Notice Period Buyout Reimbursement"</strong>. They will ask for your F&F statement listing the recovery amount.</li>
+                  <li><strong>PF, Gratuity & ESOPs:</strong> IT employees often hold significant Provident Fund balances. Ensure UAN transfer is initiated via EPFO unified portal. Keep track of ESOP vesting schedules; exit before vesting dates can cost lakhs.</li>
+                </ul>
+              </div>
+              <div class="panel-info-card">
+                <h4>Notice Policies Quick Guide</h4>
+                <div class="policy-item">
+                  <strong>TCS:</strong> Requires manager release approval. Leaves cannot be adjusted against notice unless approved by the branch HR head.
+                </div>
+                <div class="policy-item">
+                  <strong>Infosys:</strong> Notice period is 90 days. Buyout is calculated strictly on Basic Salary. Adjusting leaves is subject to manager consent.
+                </div>
+                <div class="policy-item">
+                  <strong>Wipro:</strong> Notice is 90 days. Early relieving requires project manager approvals and is calculated using the Basic salary rate.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab 2: Banking & Finance -->
+          <div class="deep-dive-panel" id="dive-finance-panel" role="tabpanel" aria-labelledby="dive-finance-tab">
+            <h3 class="panel-title">Navigating Banking & Finance Transitions</h3>
+            <div class="grid-2">
+              <div>
+                <p class="body-text">Private banks, investment management firms, and fintech companies in India have high-risk roles that require unique exit clauses.</p>
+                <ul class="styled-list">
+                  <li><strong>Gardening Leave:</strong> To prevent employees from carrying sensitive financial data or client lists to competitors, banks often place switching employees on immediate "gardening leave" (paid leave where you do not report to work).</li>
+                  <li><strong>Restrictive Covenants:</strong> Review your employment contract. Many banks restrict you from joining direct competitors or soliciting clients/team members for 6 to 12 months after exit.</li>
+                  <li><strong>High Basic Ratios:</strong> Banking salaries often have a high basic salary ratio (up to 50–60% of CTC), making notice buyouts and gratuity calculations significantly larger than in other sectors.</li>
+                </ul>
+              </div>
+              <div class="panel-info-card">
+                <h4>Gratuity Rule in Finance</h4>
+                <p>Since banker tenure tends to be longer, always check the exact date of completion. Gratuity kicks in strictly at 5 years. However, under the Payment of Gratuity Act, a service period of 4 years 240 days (approx. 4 years 8 months) is legally eligible. Double-check your joining date!</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab 3: First-time Job Switchers -->
+          <div class="deep-dive-panel" id="dive-first-panel" role="tabpanel" aria-labelledby="dive-first-tab">
+            <h3 class="panel-title">First-Time Job Switcher Playbook</h3>
+            <div class="grid-2">
+              <div>
+                <p class="body-text">Switching your first job is stressful. Here is a simplified glossary and common pitfalls you must avoid during your exit:</p>
+                <div class="glossary-grid">
+                  <div class="glossary-item">
+                    <strong>CTC:</strong> Cost to Company. This is the total cost including PF, gratuity, and insurances.
+                  </div>
+                  <div class="glossary-item">
+                    <strong>Basic:</strong> The core taxable component, usually 40-50% of monthly salary.
+                  </div>
+                  <div class="glossary-item">
+                    <strong>Gross:</strong> Total salary paid to you before taxes (excludes PF employer contribution).
+                  </div>
+                  <div class="glossary-item">
+                    <strong>DA:</strong> Dearness Allowance. Inflation-linked compensation common in public sectors/large services.
+                  </div>
+                  <div class="glossary-item">
+                    <strong>F&F:</strong> Full and Final settlement. Received 30-45 days after Last Working Day.
+                  </div>
+                  <div class="glossary-item">
+                    <strong>LWD:</strong> Last Working Day. The official day you hand over responsibilities.
+                  </div>
+                </div>
+              </div>
+              <div class="panel-info-card warning-card">
+                <h4>3 Costly Mistakes to Avoid</h4>
+                <ol class="numbered-list">
+                  <li><strong>Not requesting Form 16:</strong> You will need this from your old employer to file taxes next year.</li>
+                  <li><strong>Withdrawing PF early:</strong> PF withdrawals before 5 years of cumulative service are taxable. Always transfer UAN.</li>
+                  <li><strong>Assuming leaves are automatic:</strong> Leaves do not automatically reduce notice. You must negotiate this in writing with your manager.</li>
+                </ol>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab 4: Senior Employees -->
+          <div class="deep-dive-panel" id="dive-senior-panel" role="tabpanel" aria-labelledby="dive-senior-tab">
+            <h3 class="panel-title">Tax and Financial Strategy for Senior Executives</h3>
+            <div class="grid-2">
+              <div>
+                <p class="body-text">For professionals with 5+ years of experience, a job switch involves large payouts that have significant tax implications.</p>
+                <ul class="styled-list">
+                  <li><strong>Gratuity Tax Exemptions:</strong> Gratuity received up to ₹20 Lakhs during lifetime is tax-free under Section 10(10) of the Income Tax Act for private sector employees.</li>
+                  <li><strong>Tax on Leave Encashment:</strong> Leaves encashed during service are fully taxable. However, leaves encashed at the time of retirement or resignation are exempt up to ₹25 Lakhs (updated limit).</li>
+                  <li><strong>Double TDS Hazard:</strong> When switching mid-year, both employers might apply basic tax deductions, resulting in massive tax dues in March. Disclose your previous income to your new employer using Form 12B.</li>
+                </ul>
+              </div>
+              <div class="panel-info-card">
+                <h4>Form 16 & PF Strategy</h4>
+                <p>Ask for a provisional Form 16 and a consolidated payslip on your last day. Transfer your EPF online using EPFO Member Sewa Portal immediately after your first month's salary is credited by your new employer.</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Know Your Rights Section -->
+    <section class="rights-section">
+      <div class="section-header">
+        <h2 class="section-title">Your Legal Rights When Switching Jobs</h2>
+      </div>
+
+      <div class="accordion-container" id="rights-accordion">
+        
+        <!-- Item 1 -->
+        <div class="accordion-item">
+          <button class="accordion-trigger" aria-expanded="false">
+            <span>How long can a company hold your F&F?</span>
+            <svg class="chevron-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="accordion-content">
+            <div class="accordion-content-inner">
+              <p><strong>The Law:</strong> The Payment of Gratuity Act and standard shops & establishment acts require the settlement of dues within 30 days of the last working day.</p>
+              <p><strong>The Reality:</strong> Many organizations take 45 to 90 days citing verification checks and internal audits. This is a policy, not a law.</p>
+              <p><strong>What you can do:</strong> If your settlement is delayed beyond 30 days, send a polite but firm written reminder quoting the 30-day timeline. If no response within 15 days, you can escalate the matter by filing an application with the state Labour Commissioner.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Item 2 -->
+        <div class="accordion-item">
+          <button class="accordion-trigger" aria-expanded="false">
+            <span>Can a company refuse to give your relieving letter?</span>
+            <svg class="chevron-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="accordion-content">
+            <div class="accordion-content-inner">
+              <p><strong>Technically:</strong> Yes, if you breach the employment contract (e.g. leaving without serving notice or paying buyout), they can withhold your relieving letter and experience certificate.</p>
+              <p><strong>Practically:</strong> If you have completed the notice period, completed handovers, and cleared your dues, withholding the relieving letter is illegal. They cannot hold it hostage to settle minor administrative differences.</p>
+              <p><strong>Protect yourself:</strong> Always confirm your release date in writing. Ensure all assets are returned and an asset return clearance slip is signed on your Last Working Day.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Item 3 -->
+        <div class="accordion-item">
+          <button class="accordion-trigger" aria-expanded="false">
+            <span>Is notice period buyout taxable?</span>
+            <svg class="chevron-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="accordion-content">
+            <div class="accordion-content-inner">
+              <p><strong>Yes:</strong> The Income Tax Department treats notice buyout amounts paid by the employee as a deduction from salary, but there is no specific provision to reduce taxable income for this. Thus, it is taxed as per your tax slab.</p>
+              <p><strong>The Joining Bonus Route:</strong> If your new employer pays the buyout directly or reimburses it, it will be added to your Form 16 as a taxable "joining bonus" or "allowance".</p>
+              <p><strong>Pro-Tip:</strong> Try to negotiate the reimbursement under "reimbursement of expenses" against the actual F&F receipt from your previous company to minimize tax liability, though tax authorities still inspect these closely.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Item 4 -->
+        <div class="accordion-item">
+          <button class="accordion-trigger" aria-expanded="false">
+            <span>The 4 years 8 months gratuity rule explained</span>
+            <svg class="chevron-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="accordion-content">
+            <div class="accordion-content-inner">
+              <p>Under Section 4(1) of the <strong>Payment of Gratuity Act, 1972</strong>, gratuity is payable after 5 years of continuous service.</p>
+              <p>However, various high courts (including the Madras and Bombay High Courts) have ruled that if an employee has completed 4 years and 240 days (approx. 4 years 8 months) of continuous service in a 6-day work week, or 4 years 190 days in a 5-day work week, it constitutes a full 5th year for the purposes of gratuity eligibility.</p>
+              <p>HR executives rarely highlight this rule proactively. If you fall in this bracket, point out this legal precedent to receive your rightful gratuity.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Item 5 -->
+        <div class="accordion-item">
+          <button class="accordion-trigger" aria-expanded="false">
+            <span>What documents must your employer give you?</span>
+            <svg class="chevron-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="accordion-content">
+            <div class="accordion-content-inner">
+              <p>On exit, you are legally entitled to receive the following credentials:</p>
+              <ul class="styled-list">
+                <li><strong>Relieving Letter:</strong> Mandatory document confirming your release from service.</li>
+                <li><strong>Experience Certificate:</strong> Summarizes your duration of work and job title.</li>
+                <li><strong>Form 16:</strong> Crucial for income tax filing. Must be issued by June 15 of the financial year following your exit.</li>
+                <li><strong>F&F Settlement Statement:</strong> Detailed PDF/document listing the calculations of all credits and deductions.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Item 6 -->
+        <div class="accordion-item">
+          <button class="accordion-trigger" aria-expanded="false">
+            <span>Can your employer sue you for leaving early?</span>
+            <svg class="chevron-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="accordion-content">
+            <div class="accordion-content-inner">
+              <p><strong>Rare:</strong> For normal salaried employees, it is extremely rare for employers to initiate legal action for leaving early, provided you serve the notice or pay the notice buyout amount as agreed in your offer letter.</p>
+              <p><strong>Service Bonds:</strong> If you signed a training bond or service agreement (e.g. promising to serve 2 years in exchange for specialized training abroad), the company can sue you to recover costs. However, courts in India only enforce "reasonable compensation" based on actual costs incurred by the employer, not arbitrary penalty figures.</p>
+              <p><strong>Legal Advice:</strong> If you are facing harassment or notice of litigation over a service bond, consult a labor law attorney before replying.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Document Checklist Section -->
+    <section class="checklist-section">
+      <div class="section-header">
+        <h2 class="section-title">Before You Leave — Complete Checklist</h2>
+      </div>
+
+      <div class="checklist-container">
+        
+        <!-- Category 1 -->
+        <div class="checklist-category">
+          <h3 class="category-title">1. Documents to Collect</h3>
+          <div class="checklist-items">
+            <label class="checklist-item">
+              <input type="checkbox" class="checklist-box" data-item="Relieving Letter">
+              <span class="checklist-text">Relieving Letter (Mandatory)</span>
+            </label>
+            <label class="checklist-item">
+              <input type="checkbox" class="checklist-box" data-item="Experience Certificate">
+              <span class="checklist-text">Experience Certificate</span>
+            </label>
+            <label class="checklist-item">
+              <input type="checkbox" class="checklist-box" data-item="Form 16">
+              <span class="checklist-text">Form 16 (Request even if FY is not complete)</span>
+            </label>
+            <label class="checklist-item">
+              <input type="checkbox" class="checklist-box" data-item="Last 3 Payslips">
+              <span class="checklist-text">Last 3 months' salary slips</span>
+            </label>
+            <label class="checklist-item">
+              <input type="checkbox" class="checklist-box" data-item="Offer & Increment Letters">
+              <span class="checklist-text">Offer letter + all increment/promotion letters</span>
+            </label>
+            <label class="checklist-item">
+              <input type="checkbox" class="checklist-box" data-item="UAN Number">
+              <span class="checklist-text">PF Account Number (UAN details)</span>
+            </label>
+            <label class="checklist-item">
+              <input type="checkbox" class="checklist-box" data-item="Form 13 PF Transfer">
+              <span class="checklist-text">PF Transfer Form (Form 13) submitted</span>
+            </label>
+            <label class="checklist-item">
+              <input type="checkbox" class="checklist-box" data-item="Gratuity Receipt">
+              <span class="checklist-text">Gratuity receipt / acknowledgment</span>
+            </label>
+            <label class="checklist-item">
+              <input type="checkbox" class="checklist-box" data-item="F&F Settlement Breakup">
+              <span class="checklist-text">F&F settlement letter with full breakdown</span>
+            </label>
+            <label class="checklist-item">
+              <input type="checkbox" class="checklist-box" data-item="NOC Clearance">
+              <span class="checklist-text">No Objection Certificate (NOC) if applicable</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Category 2 -->
+        <div class="checklist-category">
+          <h3 class="category-title">2. Financial Actions</h3>
+          <div class="checklist-items">
+            <label class="checklist-item">
+              <input type="checkbox" class="checklist-box" data-item="Verify F&F">
+              <span class="checklist-text">Verify F&F amount using SwitchScore calculator</span>
+            </label>
+            <label class="checklist-item">
+              <input type="checkbox" class="checklist-box" data-item="Check PF Balance">
+              <span class="checklist-text">Check PF balance on EPFO member portal</span>
+            </label>
+            <label class="checklist-item">
+              <input type="checkbox" class="checklist-box" data-item="PF Transfer">
+              <span class="checklist-text">Submit PF transfer online (Don't withdraw — save tax)</span>
+            </label>
+            <label class="checklist-item">
+              <input type="checkbox" class="checklist-box" data-item="Form 16 Collection">
+              <span class="checklist-text">Collect or verify Form 16 for tax filing</span>
+            </label>
+            <label class="checklist-item">
+              <input type="checkbox" class="checklist-box" data-item="Declare TDS to New Employer">
+              <span class="checklist-text">Inform new employer of previous TDS (Submit Form 12B)</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Category 3 -->
+        <div class="checklist-category">
+          <h3 class="category-title">3. Before Last Day</h3>
+          <div class="checklist-items">
+            <label class="checklist-item">
+              <input type="checkbox" class="checklist-box" data-item="Handover Prep">
+              <span class="checklist-text">Handover document prepared and shared</span>
+            </label>
+            <label class="checklist-item">
+              <input type="checkbox" class="checklist-box" data-item="Clean personal files">
+              <span class="checklist-text">Personal files and credentials removed from company systems</span>
+            </label>
+            <label class="checklist-item">
+              <input type="checkbox" class="checklist-box" data-item="LinkedIn Update">
+              <span class="checklist-text">LinkedIn updated (wait until after joining new company)</span>
+            </label>
+            <label class="checklist-item">
+              <input type="checkbox" class="checklist-box" data-item="Clean personal email">
+              <span class="checklist-text">Personal email removed from all company communication tools</span>
+            </label>
+            <label class="checklist-item">
+              <input type="checkbox" class="checklist-box" data-item="Emergency contacts">
+              <span class="checklist-text">Emergency contacts updated in new company portal</span>
+            </label>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="checklist-actions">
+        <button class="btn btn-primary" id="btn-email-checklist">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+          Email This Checklist to Myself
+        </button>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq-section" id="faq">
+      <div class="section-header">
+        <h2 class="section-title">Questions people ask before using SwitchScore</h2>
+      </div>
+
+      <div class="accordion-container" id="faq-accordion">
+        
+        <!-- FAQ 1 -->
+        <div class="accordion-item">
+          <button class="accordion-trigger" aria-expanded="false">
+            <span>Is SwitchScore free to use?</span>
+            <svg class="chevron-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="accordion-content">
+            <div class="accordion-content-inner">
+              <p>Yes, completely free. No login, no subscription, no hidden charges. All calculators and templates are open for everyone, forever.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ 2 -->
+        <div class="accordion-item">
+          <button class="accordion-trigger" aria-expanded="false">
+            <span>Is my salary data safe?</span>
+            <svg class="chevron-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="accordion-content">
+            <div class="accordion-content-inner">
+              <p>Your data never leaves your browser. We don't store, transmit, or log any personal or financial information you enter. Everything is calculated locally on your device.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ 3 -->
+        <div class="accordion-item">
+          <button class="accordion-trigger" aria-expanded="false">
+            <span>Which salary is used for notice period buyout — Basic or Gross?</span>
+            <svg class="chevron-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="accordion-content">
+            <div class="accordion-content-inner">
+              <p>It depends on your appointment letter. Most companies use Basic salary. Some use Gross. Our calculator shows you both amounts so you know the range before negotiating with HR.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ 4 -->
+        <div class="accordion-item">
+          <button class="accordion-trigger" aria-expanded="false">
+            <span>I've worked 4 years and 9 months — do I get gratuity?</span>
+            <svg class="chevron-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="accordion-content">
+            <div class="accordion-content-inner">
+              <p>Yes, very likely. Courts in India have consistently held that 4 years and 240+ days of continuous service qualifies for gratuity under the Payment of Gratuity Act, 1972. Enter your dates in our F&F calculator to confirm.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ 5 -->
+        <div class="accordion-item">
+          <button class="accordion-trigger" aria-expanded="false">
+            <span>My company is delaying my F&F — what can I do?</span>
+            <svg class="chevron-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="accordion-content">
+            <div class="accordion-content-inner">
+              <p>Send a written email to HR citing the 30-day legal requirement. If no response in 7 days, escalate to the Labour Commissioner in your state. Keep all written communication as evidence.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ 6 -->
+        <div class="accordion-item">
+          <button class="accordion-trigger" aria-expanded="false">
+            <span>Can I use my earned leaves to reduce my notice period?</span>
+            <svg class="chevron-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="accordion-content">
+            <div class="accordion-content-inner">
+              <p>Only with your employer's consent. It's not a legal right — but many companies allow it. Our calculator shows you how many notice days your pending leaves can cover.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ 7 -->
+        <div class="accordion-item">
+          <button class="accordion-trigger" aria-expanded="false">
+            <span>Will my new company pay my notice buyout?</span>
+            <svg class="chevron-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="accordion-content">
+            <div class="accordion-content-inner">
+              <p>Many companies in India — especially in IT — offer a "joining bonus" that covers your notice buyout. Always negotiate this. Ask your new HR specifically: "Will you cover my notice period buyout?"</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ 8 -->
+        <div class="accordion-item">
+          <button class="accordion-trigger" aria-expanded="false">
+            <span>How accurate are these calculations?</span>
+            <svg class="chevron-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="accordion-content">
+            <div class="accordion-content-inner">
+              <p>Our formulas are based on the Payment of Gratuity Act 1972, standard HR practices, and Indian labour law. For complex situations (bonds, ESOPs, multi-state employment), we recommend consulting an HR professional or labour lawyer.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about-section" id="about">
+      <div class="section-header">
+        <h2 class="section-title">Why we built SwitchScore</h2>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-text-col">
+          <p class="about-lead">Every year, millions of Indians switch jobs — and almost every one of them goes through the same confusion. How much do I owe? How much will I get? Is HR giving me the right amount? Is my F&F correct?</p>
+          <p class="about-body">The answers exist — buried in labour law documents, HR policy PDFs, and scattered Quora answers. We built SwitchScore to bring all of it into one clean, honest, free tool.</p>
+          <p class="about-body">No sign-up. No ads on your calculations. No selling your data. Just clear answers when you need them most.</p>
+        </div>
+
+        <div class="values-grid">
+          <!-- Value 1 -->
+          <div class="value-card">
+            <span class="value-icon">🔍</span>
+            <h4 class="value-title">Transparent</h4>
+            <p class="value-desc">Every formula shown openly</p>
+          </div>
+          <!-- Value 2 -->
+          <div class="value-card">
+            <span class="value-icon">🆓</span>
+            <h4 class="value-title">Free Forever</h4>
+            <p class="value-desc">No paywalls on core tools</p>
+          </div>
+          <!-- Value 3 -->
+          <div class="value-card">
+            <span class="value-icon">🔒</span>
+            <h4 class="value-title">Private</h4>
+            <p class="value-desc">Nothing stored, nothing tracked</p>
+          </div>
+          <!-- Value 4 -->
+          <div class="value-card">
+            <span class="value-icon">🇮🇳</span>
+            <h4 class="value-title">India-first</h4>
+            <p class="value-desc">Built for Indian labour law</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-container">
+      
+      <!-- Logo + Tagline -->
+      <div class="footer-brand">
+        <a href="#home" class="logo logo-footer">
+          <span>Switch</span><span class="logo-accent">Score</span>
+          <svg class="logo-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </a>
+        <p class="tagline">Know exactly what you owe.<br>Know exactly what you're owed.</p>
+      </div>
+
+      <!-- Footer Columns -->
+      <div class="footer-links-col">
+        <h4>Tools</h4>
+        <ul>
+          <li><button onclick="scrollToTool('buyout-tool-tab')">Notice Buyout Calculator</button></li>
+          <li><button onclick="scrollToTool('ff-tool-tab')">F&F Calculator</button></li>
+          <li><button onclick="scrollToTool('email-tool-tab')">Email Generator</button></li>
+        </ul>
+      </div>
+
+      <div class="footer-links-col">
+        <h4>Learn</h4>
+        <ul>
+          <li><a href="#how-it-works">How It Works</a></li>
+          <li><a href="#problems-solve">Know Your Rights</a></li>
+          <li><a href="#about">Document Checklist</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-links-col">
+        <h4>Info</h4>
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#" target="_blank" rel="noopener">Privacy Policy</a></li>
+          <li><a href="#" target="_blank" rel="noopener">Disclaimer</a></li>
+        </ul>
+      </div>
+
+      <!-- Share Widget -->
+      <div class="footer-share">
+        <h4>Share SwitchScore</h4>
+        <div class="share-buttons">
+          <a href="https://api.whatsapp.com/send?text=Check%20out%20SwitchScore.com%20-%20A%20free%20calculator%20for%20Indian%20notice%20buyouts,%20gratuity,%20and%20Full%20and%20Final%20settlements!" target="_blank" rel="noopener" class="share-btn share-wa" aria-label="Share on WhatsApp">
+            <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.514 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.724-1.455L0 24zm6.59-4.846c1.66.986 3.284 1.447 4.908 1.448 5.4 0 9.794-4.395 9.797-9.799.002-2.618-1.01-5.08-2.859-6.93C16.645 2.023 14.182.99 11.565.99c-5.402 0-9.798 4.394-9.802 9.8-.001 1.956.513 3.864 1.492 5.535l-.994 3.63 3.796-.996zM17.47 15.34c-.317-.16-.1.085-1.56-.64-.298-.128-.514-.193-.73.128-.215.322-.832 1.047-1.018 1.262-.187.216-.374.24-.69.08-1.957-.98-3.003-1.748-4.225-3.84-.31-.53.31-.49.888-1.646.096-.192.048-.362-.024-.522-.072-.16-.646-1.555-.886-2.13-.233-.56-.47-.482-.646-.492-.166-.008-.358-.01-.55-.01-.193 0-.507.072-.773.363-.265.29-1.01 1.006-1.01 2.454 0 1.447 1.053 2.846 1.2 3.04.148.193 2.07 3.163 5.016 4.437.7.303 1.247.484 1.674.62.704.224 1.346.19 1.854.115.566-.085 1.74-.71 1.986-1.397.247-.687.247-1.277.172-1.398-.073-.122-.27-.193-.588-.353z"/></svg>
+            WhatsApp
+          </a>
+          <a href="https://www.linkedin.com/sharing/share-offsite/?url=https://switchscore.com" target="_blank" rel="noopener" class="share-btn share-in" aria-label="Share on LinkedIn">
+            <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+            LinkedIn
+          </a>
+        </div>
+        
+        <p class="future-education">Planning to study abroad after your switch? <a href="#" class="future-tool-link">Calculate costs & compare programs →</a></p>
+      </div>
+
+    </div>
+
+    <!-- Legal Disclaimer -->
+    <div class="footer-bottom">
+      <p>SwitchScore provides calculators and information for educational purposes. This is not legal advice. For complex situations, consult a qualified HR professional or labour law attorney.</p>
+      <p class="copyright">&copy; 2026 SwitchScore. All rights reserved. Built with ❤️ for India's workforce.</p>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="app.js"></script>
+</body>
+</html>
